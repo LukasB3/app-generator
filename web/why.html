@@ -20,16 +20,16 @@
     <main class="why">
       <h1>Why I built this</h1>
       <p class="lede">AI coding agents have become remarkably capable at writing code, and that progress shows no sign of slowing down. The infrastructure supporting these agents must ensure that they can work safely on their own.</p>
+      <p>The agent's access should be limited strictly to what is necessary for its task, and nothing else. Here that is the folder of one app, with no shell, no internet and no real keys. An agent can also be tricked by the text it is given, and this setup assumes that it will be. So nothing it asks for takes effect until plain code has checked it.</p>
 
       <h2>What it demonstrates</h2>
       <p>Every app here is written by an agent that nobody supervises. A request comes in, the agent writes the code in a locked-down container, plain code checks the result, and the app goes live. The hard part in a setup like this is knowing whether the result is fine to publish when no person has reviewed it. That is handled by the infrastructure around the agent: it works in an isolated sandbox, API keys are handled carefully, every app runs through automated checks, time and cost are capped, and publishing only happens once everything passes. Agents still make mistakes, and this setup is designed to catch them before anything goes live.</p>
 
       <h2>Why only small web apps</h2>
-      <p>The generator is limited to single-page browser apps because it is meant purely as a demonstration. The small scope also keeps costs low, at about ten to fifteen cents per app.</p>
+      <p>The generator is limited to single-page browser apps because it is meant purely as a demonstration. An app can still share data between its visitors in a database and show live data, such as the weather or exchange rates, through an API. Neither gives the agent more access: it never gets a database password or a route to the internet. It asks for its tables through MCP. In a realistic setup, more systems and APIs would be made available to the agent the same way, each as a tool that allows only what the task needs.</p>
 
       <h2>What the same approach can do</h2>
       <p>With the tools available today, the same pattern already works for medium-sized applications with a database, an API, authentication, background jobs, tests and deployment. The agent would work in real repositories with CI, and the same kind of checks would decide what gets merged and shipped. Internal tools, dashboards built on existing data and business applications with user accounts and permissions are realistic projects for this kind of setup.</p>
-      <p>The agent is only one piece of the system. The architecture around it is what makes sure every result is checked and safe to run.</p>
     </main>
 
     <footer>
