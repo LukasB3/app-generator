@@ -94,7 +94,7 @@ export const framePrompt = (request: string, { edit = false, problems = [], colo
     '</request>',
     ...(colour && !edit ? [`Colour to start from, unless the subject of the app has a colour of its own: ${colour}.`] : []),
     ...(problems.length
-      ? ['Your work is in this folder, but the automatic checker rejected it. Fix exactly these problems and change nothing else:', ...problems.map((p) => `- ${p}`)]
+      ? ['Your work is in this folder, but the automatic checks found problems in it. Fix exactly these problems and change nothing else:', ...problems.map((p) => `- ${p}`)]
       : []),
   ].join('\n')
 

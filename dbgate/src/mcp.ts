@@ -23,7 +23,8 @@ const column = {
 export const TOOLS = [
   {
     name: 'list_tables',
-    description: "Lists this app's tables in the shared database with their columns, including the ones asked for in this session.",
+    description:
+      "Lists this app's tables in the shared database with their mode and columns, including the ones asked for in this session. The columns id, created_at and updated_at, which every table has, are not listed. Use it before changing an app that was built earlier, to see which tables it has. An empty list means the app has no table yet.",
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   },
   {
@@ -35,7 +36,13 @@ export const TOOLS = [
       properties: {
         table: { type: 'string', description: `Name of the table. ${NAMES}` },
         mode: { type: 'string', enum: MODES, description: '"append" (the default): visitors read and add rows. "shared": every visitor can also change and delete any row.' },
-        columns: { type: 'array', minItems: 1, maxItems: 12, items: { type: 'object', properties: column, required: ['name', 'type'], additionalProperties: false } },
+        columns: {
+          type: 'array',
+          minItems: 1,
+          maxItems: 12,
+          description: "The table's own columns. None is required: a row that leaves one out holds null there.",
+          items: { type: 'object', properties: column, required: ['name', 'type'], additionalProperties: false },
+        },
       },
       required: ['table', 'columns'],
       additionalProperties: false,
@@ -43,7 +50,8 @@ export const TOOLS = [
   },
   {
     name: 'add_column',
-    description: "Asks for one more column on one of this app's tables, whether the table exists already or was asked for in this session.",
+    description:
+      "Asks for one more column on one of this app's tables, whether the table exists already or was asked for in this session. It is added when the app passes the checker, not before. Rows that are already in the table hold null in the new column, so the app has to cope with a missing value there. A table has 12 columns of its own at most. Columns and tables cannot be renamed, retyped or removed.",
     inputSchema: { type: 'object', properties: { table: { type: 'string', description: 'Name of the table.' }, ...column }, required: ['table', 'name', 'type'], additionalProperties: false },
   },
 ]
